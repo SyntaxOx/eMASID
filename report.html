@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>eMASID — File a Report</title>
+  <meta name="description" content="File a community issue in Barangay San Luis, Antipolo City. Choose a category, describe the concern, pin the location, attach 1 to 5 photos or videos, and receive a BRG reference number.">
+  <script>try{document.documentElement.dataset.theme=localStorage.getItem("emasid_theme")||"light"}catch(e){document.documentElement.dataset.theme="light"}</script>
+  <link rel="icon" type="image/svg+xml" href="assets/img/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=DM+Serif+Display&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/portal.css">
+</head>
+<body data-page="report">
+  <a class="sr-only" href="#main-content">Skip to main content</a>
+  <header id="app-header"></header>
+
+  <main class="page report-page" id="main-content">
+    <div class="page-head report-head">
+      <div>
+        <span class="eyebrow"><i class="fa-solid fa-pen-to-square"></i> Community Report</span>
+        <h1>File a community issue</h1>
+        <p>Report roads, flooding, streetlights, garbage, or any concern — quick, transparent, and trackable.</p>
+      </div>
+      <div class="page-head-actions">
+        <a class="btn btn-secondary" href="home.html"><i class="fa-solid fa-arrow-left"></i> Back to feed</a>
+      </div>
+    </div>
+
+    <form class="report-form" id="report-form" novalidate>
+      <div class="report-grid">
+        <div class="form-col">
+          <section class="card form-card">
+            <div class="card-head">
+              <span class="card-head-icon"><i class="fa-solid fa-list-check"></i></span>
+              <div>
+                <h2 class="card-head-title" id="category-label">Issue category <span class="req">*</span></h2>
+                <p class="card-head-sub">Select the type that best describes the problem</p>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="field" id="category-field" style="margin-bottom: 0;">
+                <div class="category-grid" id="category-grid" role="radiogroup" aria-labelledby="category-label"></div>
+                <div class="custom-cat-wrap" id="custom-category-wrap">
+                  <label class="label" for="custom-category">Specify the issue type <span class="req">*</span></label>
+                  <input class="input" id="custom-category" type="text" maxlength="60" placeholder="Example: Barangay equipment damage" autocomplete="off">
+                </div>
+                <p class="error-text" id="category-error">Please select an issue category.</p>
+              </div>
+            </div>
+          </section>
+
+          <section class="card form-card">
+            <div class="card-head">
+              <span class="card-head-icon"><i class="fa-solid fa-align-left"></i></span>
+              <div>
+                <h2 class="card-head-title">Report details <span class="req">*</span></h2>
+                <p class="card-head-sub">Describe the issue clearly so barangay can act fast</p>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="field" id="title-field">
+                <div class="label-row">
+                  <label class="label" for="report-title">Title <span class="req">*</span></label>
+                  <span class="char-count" id="title-count">0/100</span>
+                </div>
+                <input class="input" id="report-title" type="text" maxlength="100" placeholder="Example: Broken streetlight along Mabini Street" autocomplete="off">
+                <p class="error-text" id="title-error">Please provide a title for your report.</p>
+              </div>
+              <div class="field" id="description-field" style="margin-bottom: 0;">
+                <div class="label-row">
+                  <label class="label" for="report-description">Description <span class="req">*</span></label>
+                  <span class="char-count" id="desc-count">0/500</span>
+                </div>
+                <textarea class="textarea" id="report-description" maxlength="500" placeholder="What did you notice? When did it start? Who is affected?"></textarea>
+                <p class="error-text" id="description-error">Please provide a description of the issue.</p>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <div class="form-col">
+          <section class="card form-card reporting-card">
+            <div class="card-head">
+              <span class="card-head-icon"><i class="fa-regular fa-id-badge"></i></span>
+              <div>
+                <h2 class="card-head-title">Reporting as</h2>
+                <p class="card-head-sub">Linked to your verified account</p>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="reporting-row">
+                <span class="avatar av-green"><img class="avatar-img" src="https://i.pravatar.cc/150?img=47" alt="" onerror="this.remove()">MS</span>
+                <div class="reporting-info">
+                  <strong>Maria Santos</strong>
+                  <span>San Luis, Antipolo City</span>
+                </div>
+                <span class="badge badge-verified"><i class="fa-solid fa-circle-check"></i> Verified</span>
+              </div>
+            </div>
+          </section>
+
+          <section class="card form-card">
+            <div class="card-head">
+              <span class="card-head-icon"><i class="fa-solid fa-location-dot"></i></span>
+              <div>
+                <h2 class="card-head-title">Pin location <span class="req">*</span></h2>
+                <p class="card-head-sub">Tap the map to mark where the issue is</p>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="field" id="location-field" style="margin-bottom: 0;">
+                <div class="map-canvas picker" id="report-map" tabindex="0" role="button" aria-label="Map of Barangay San Luis. Click or press Enter to place a pin where the issue is."></div>
+                <div class="loc-result" id="loc-result">
+                  <i class="fa-solid fa-location-crosshairs loc-icon"></i>
+                  <div class="loc-result-text placeholder" id="loc-result-text">
+                    <strong>No location selected yet</strong>
+                    <span>Tap the map to mark where the issue is.</span>
+                  </div>
+                  <button class="loc-clear" type="button" id="loc-clear" hidden aria-label="Clear selected location"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+                <p class="error-text" id="location-error">Please pin a location on the map.</p>
+              </div>
+            </div>
+          </section>
+
+          <section class="card form-card">
+            <div class="card-head">
+              <span class="card-head-icon"><i class="fa-regular fa-images"></i></span>
+              <div>
+                <h2 class="card-head-title">Photo / Video evidence <span class="req">*</span></h2>
+                <p class="card-head-sub">Required — 1 to 5 files (images &amp; videos, max 20MB each)</p>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="field" id="evidence-field" style="margin-bottom: 0;">
+                <div class="evidence-tools">
+                  <button class="sample-evidence" type="button" id="use-sample-photo"><i class="fa-solid fa-camera"></i> Use sample photo</button>
+                  <span class="hint evidence-hint">No camera in this demo — add a sample photo or upload your own files.</span>
+                </div>
+                <div class="drop-zone" id="drop-zone">
+                  <input id="report-files" type="file" accept=".jpg,.jpeg,.png,.webp,.mp4,.mov,.avi,image/jpeg,image/png,image/webp,video/mp4,video/quicktime,video/x-msvideo" multiple aria-label="Upload photos or videos">
+                  <i class="fa-solid fa-cloud-arrow-up"></i>
+                  <strong>Drag &amp; drop or click to upload</strong>
+                  <span>JPG, PNG, WEBP, MP4, MOV &mdash; 1 to 5 files required</span>
+                </div>
+                <div class="evidence-count" id="evidence-count" hidden></div>
+                <div class="evidence-grid" id="evidence-grid" hidden></div>
+                <p class="error-text" id="evidence-error">Please upload at least 1 photo or video.</p>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <div class="submit-bar">
+        <div class="form-footer-note">
+          <i class="fa-solid fa-shield-halved"></i>
+          <span>In the real eMASID service this report is forwarded to barangay services. In this prototype it is saved to this browser as demo data.</span>
+        </div>
+        <div class="form-footer-actions">
+          <button class="btn btn-secondary" type="button" id="report-reset"><i class="fa-regular fa-trash-can"></i> Clear form</button>
+          <button class="btn btn-primary" type="submit" id="report-submit"><i class="fa-solid fa-paper-plane" id="submit-icon"></i> <span id="submit-label">Submit report</span></button>
+        </div>
+      </div>
+    </form>
+  </main>
+
+  <div class="success-overlay" id="success-overlay" role="dialog" aria-modal="true" aria-labelledby="success-title" aria-describedby="success-desc" hidden>
+    <div class="success-card" tabindex="-1">
+      <div class="success-icon"><i class="fa-solid fa-check"></i></div>
+      <h2 id="success-title">Report submitted!</h2>
+      <p id="success-desc">Your report has been forwarded to barangay services. You'll receive updates as it gets processed.</p>
+      <div class="success-ref">
+        <span class="ref-label">Reference number</span>
+        <span class="ref-code" id="success-ref">BRG-000042</span>
+      </div>
+      <div class="success-actions">
+        <button class="btn btn-secondary" type="button" id="submit-another"><i class="fa-solid fa-plus"></i> Submit another report</button>
+        <a class="btn btn-primary" href="home.html"><i class="fa-solid fa-house"></i> Back to feed</a>
+      </div>
+    </div>
+  </div>
+
+  <footer id="app-footer"></footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/report.js"></script>
+</body>
+</html>

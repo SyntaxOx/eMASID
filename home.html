@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>eMASID — San Luis</title>
+  <meta name="description" content="eMASID resident home for Barangay San Luis, Antipolo City. Browse community reports and official posts, vote on concerns, preview the live report map, and call emergency contacts.">
+  <script>try{document.documentElement.dataset.theme=localStorage.getItem("emasid_theme")||"light"}catch(e){document.documentElement.dataset.theme="light"}</script>
+  <link rel="icon" type="image/svg+xml" href="assets/img/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=DM+Serif+Display&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/portal.css">
+</head>
+<body data-page="home">
+  <a class="sr-only" href="#main-content">Skip to main content</a>
+  <header id="app-header"></header>
+
+  <main class="page home-page" id="main-content">
+    <div class="home-layout">
+      <section class="feed-column" aria-label="Community feed">
+        <div class="feed-toolbar">
+          <div class="feed-search-row">
+            <div class="feed-search">
+              <i class="fa-solid fa-magnifying-glass"></i>
+              <label class="sr-only" for="feed-search">Search reports</label>
+              <input class="input" id="feed-search" type="search" placeholder="Search reports..." autocomplete="off">
+            </div>
+          </div>
+          <div class="feed-filter-row">
+            <div class="mode-toggle" role="group" aria-label="Choose feed">
+              <button class="mode-btn active" type="button" data-mode="residents" aria-pressed="true"><i class="fa-solid fa-users"></i> Residents</button>
+              <button class="mode-btn" type="button" data-mode="officials" aria-pressed="false"><i class="fa-solid fa-bullhorn"></i> Officials</button>
+            </div>
+            <label class="sr-only" for="status-filter">Filter reports by status</label>
+            <select class="select feed-status" id="status-filter">
+              <option value="active">Active</option>
+              <option value="process">Process</option>
+              <option value="resolved">Resolve</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="feed-result-line">
+          <span id="feed-count">Showing reports in Barangay San Luis</span>
+          <span class="feed-note"><i class="fa-solid fa-circle-info"></i> Fictional sample data</span>
+        </div>
+
+        <div class="report-feed" id="report-feed"></div>
+      </section>
+
+      <aside class="side-column" aria-label="Barangay information">
+        <div class="side-card map-card" id="live-map">
+          <div class="side-card-head map-head">
+            <div>
+              <h3 class="map-place"><i class="fa-solid fa-location-dot"></i> San Luis, Antipolo City</h3>
+              <span class="map-sub">Live Report Map</span>
+            </div>
+            <span class="pill" id="pin-count">0 pins</span>
+          </div>
+          <div class="map-shell">
+            <div class="map-canvas" id="community-map" aria-label="Live report map of Barangay San Luis, Antipolo City">
+              <div class="map-popup" id="map-popup" role="status" hidden></div>
+            </div>
+            <div class="map-foot">
+              <div class="map-legend">
+                <span class="legend-dot active">Active</span>
+                <span class="legend-dot process">Process</span>
+                <span class="legend-dot resolved">Resolve</span>
+              </div>
+              <span>Tap a pin to preview</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="side-card contacts-card">
+          <div class="side-card-head">
+            <h3><i class="fa-solid fa-phone-volume"></i> Emergency Contacts</h3>
+            <span class="pill">24/7</span>
+          </div>
+          <div class="contacts-list">
+            <div class="contact-item">
+              <span class="contact-icon police"><i class="fa-solid fa-shield-halved"></i></span>
+              <div class="contact-text"><strong>PNP Antipolo</strong><span>(02) 8999-0000</span></div>
+              <a class="call-btn" href="tel:0289990000" aria-label="Call PNP Antipolo"><i class="fa-solid fa-phone"></i> Call</a>
+            </div>
+            <div class="contact-item">
+              <span class="contact-icon medical"><i class="fa-solid fa-briefcase-medical"></i></span>
+              <div class="contact-text"><strong>Antipolo City Hospital</strong><span>(02) 8697-0301</span></div>
+              <a class="call-btn" href="tel:0286970301" aria-label="Call Antipolo City Hospital"><i class="fa-solid fa-phone"></i> Call</a>
+            </div>
+            <div class="contact-item">
+              <span class="contact-icon fire"><i class="fa-solid fa-fire-flame-curved"></i></span>
+              <div class="contact-text"><strong>BFP Antipolo</strong><span>(02) 8681-2626</span></div>
+              <a class="call-btn" href="tel:0286812626" aria-label="Call BFP Antipolo"><i class="fa-solid fa-phone"></i> Call</a>
+            </div>
+            <div class="contact-item">
+              <span class="contact-icon power"><i class="fa-solid fa-bolt"></i></span>
+              <div class="contact-text"><strong>MERALCO Hotline</strong><span>16211</span></div>
+              <a class="call-btn" href="tel:16211" aria-label="Call MERALCO Hotline"><i class="fa-solid fa-phone"></i> Call</a>
+            </div>
+          </div>
+        </div>
+
+        <a class="btn btn-primary report-cta-btn" href="report.html"><i class="fa-solid fa-circle-plus"></i> Report an Issue</a>
+      </aside>
+    </div>
+  </main>
+
+  <footer id="app-footer"></footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/home.js"></script>
+</body>
+</html>

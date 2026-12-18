@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>eMASID · Barangay San Luis Resident Portal Prototype</title>
+  <meta name="description" content="eMASID is a fictional barangay reporting prototype for Barangay San Luis, Antipolo City. File community reports with photos or video and a pinned location, browse the resident and officials feed, and follow the live report map.">
+  <script>try{document.documentElement.dataset.theme=localStorage.getItem("emasid_theme")||"light"}catch(e){document.documentElement.dataset.theme="light"}</script>
+  <link rel="icon" type="image/svg+xml" href="assets/img/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=DM+Serif+Display&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/landing.css">
+</head>
+<body class="landing-page" id="top">
+  <a class="sr-only" href="#main-content">Skip to main content</a>
+
+  <header class="landing-nav">
+    <div class="landing-wrap landing-nav-inner">
+      <a class="brand" href="index.html" aria-label="eMASID home">
+        <img class="brand-mark" src="assets/img/logo.svg" alt="">
+        <span class="brand-text"><strong>eMASID</strong><small>San Luis</small></span>
+      </a>
+      <nav class="landing-links" id="landing-nav-links" aria-label="Landing page navigation">
+        <a href="#features">Features</a>
+        <a href="#how-it-works">How it works</a>
+        <a href="#updates">Sample reports</a>
+        <a href="#portals">Resident portal</a>
+      </nav>
+      <div class="landing-actions">
+        <button class="icon-btn" type="button" data-theme-toggle aria-label="Toggle dark mode"><i class="fa-solid fa-moon"></i></button>
+        <button class="icon-btn landing-menu-toggle" type="button" data-landing-toggle aria-label="Open menu" aria-expanded="false" aria-controls="landing-nav-links"><i class="fa-solid fa-bars"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="landing-hero">
+      <div class="landing-wrap">
+        <div class="landing-hero-grid">
+          <div class="hero-copy">
+            <span class="hero-badge"><span class="dot"></span> Barangay San Luis, Antipolo City · <strong>UI Prototype</strong></span>
+            <h1 class="hero-title">A clearer way to <span class="display">care for your barangay.</span></h1>
+            <p class="hero-lede">eMASID gives residents of Barangay San Luis one place to file community concerns with photos or video and a pinned location, join the community feed, and follow the barangay's live report map — all in a clickable prototype with fictional data.</p>
+            <div class="hero-ctas">
+              <a class="btn btn-primary btn-lg" href="home.html"><i class="fa-solid fa-house"></i> Open Resident Home</a>
+              <a class="btn btn-secondary btn-lg" href="report.html"><i class="fa-solid fa-pen-to-square"></i> File a Community Report</a>
+            </div>
+            <div class="hero-trust">
+              <span><i class="fa-solid fa-circle-check"></i> Fictional sample data</span>
+              <span><i class="fa-solid fa-circle-check"></i> No account needed</span>
+              <span><i class="fa-solid fa-circle-check"></i> Mobile-friendly</span>
+            </div>
+          </div>
+
+          <div class="hero-visual">
+            <div class="mock-window" aria-hidden="true">
+              <div class="mock-top">
+                <span class="mock-dots"><span></span><span></span><span></span></span>
+                <span class="mock-url"><i class="fa-solid fa-lock"></i> emasid.example/home</span>
+              </div>
+              <div class="mock-body">
+                <div class="mock-map" id="hero-map">
+                  <span class="mock-map-label"><i class="fa-solid fa-map-location-dot"></i> Live Report Map · San Luis</span>
+                  <span class="mock-attrib">© OpenStreetMap contributors</span>
+                </div>
+                <div class="mock-side">
+                  <div class="mock-report-card">
+                    <div class="mock-card-top">
+                      <img class="mock-avatar" src="https://i.pravatar.cc/150?img=47" alt="">
+                      <span class="mock-lines"><span class="mock-line w70"></span><span class="mock-line w50"></span></span>
+                    </div>
+                    <div class="mock-thumb"><img src="https://picsum.photos/seed/emasid-hero-streetlight/400/240" alt=""></div>
+                    <div class="mock-badges">
+                      <span class="mock-badge process">Process</span>
+                      <span class="mock-badge verified">Verified</span>
+                    </div>
+                  </div>
+                  <div class="mock-mini-card">
+                    <span class="mock-mini-icon"><i class="fa-solid fa-bullhorn"></i></span>
+                    <span class="mock-mini-lines"><span class="mock-line w85"></span><span class="mock-line w60"></span></span>
+                  </div>
+                </div>
+              </div>
+              <div class="mock-toast"><i class="fa-solid fa-circle-check"></i> Report status updated</div>
+            </div>
+            <div class="floating-card fc-1" aria-hidden="true"><i class="fa-solid fa-location-dot"></i> Pinned on the map</div>
+            <div class="floating-card fc-2" aria-hidden="true"><i class="fa-solid fa-user-check"></i> Resident verified</div>
+          </div>
+        </div>
+
+        <div class="hero-stats">
+          <div class="hero-stat">
+            <strong>9</strong>
+            <span>Issue categories from roads to public safety</span>
+          </div>
+          <div class="hero-stat">
+            <strong>10</strong>
+            <span>Sample community reports in the demo feed</span>
+          </div>
+          <div class="hero-stat">
+            <strong>5</strong>
+            <span>Photos or videos you can attach to one report</span>
+          </div>
+          <div class="hero-stat">
+            <strong>24/7</strong>
+            <span>Emergency contacts on the home page</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="landing-section" id="features">
+      <div class="landing-wrap">
+        <div class="landing-section-head">
+          <span class="eyebrow"><i class="fa-solid fa-layer-group"></i> What the resident portal covers</span>
+          <h2>Everything a resident needs to report and stay informed</h2>
+          <p>Every page follows one simple loop: a resident reports a concern, the barangay acts on it, and the whole community can follow what happens next.</p>
+        </div>
+        <div class="feature-grid">
+          <article class="feature-card">
+            <span class="feature-icon"><i class="fa-solid fa-file-circle-plus"></i></span>
+            <h3>Report with photo or video and a pin</h3>
+            <p>Pick one of nine issue categories, write a title and description, tap the map to pin the exact spot, and attach 1 to 5 photos or videos.</p>
+          </article>
+          <article class="feature-card">
+            <span class="feature-icon"><i class="fa-solid fa-users"></i></span>
+            <h3>Residents and officials feed</h3>
+            <p>Switch between community reports and official barangay posts, search by keyword, and filter resident reports by Active, Process, or Resolve.</p>
+          </article>
+          <article class="feature-card">
+            <span class="feature-icon"><i class="fa-solid fa-map-location-dot"></i></span>
+            <h3>Live report map</h3>
+            <p>Reports in the selected status appear as pins on the San Luis map. Tap a pin or choose View Map on a card to preview the concern and its votes.</p>
+          </article>
+          <article class="feature-card">
+            <span class="feature-icon"><i class="fa-solid fa-arrow-up-wide-short"></i></span>
+            <h3>Upvote and downvote reports</h3>
+            <p>Back a concern or disagree with it — one vote per report — and see the count update in the feed and the map preview.</p>
+          </article>
+          <article class="feature-card">
+            <span class="feature-icon"><i class="fa-solid fa-phone-volume"></i></span>
+            <h3>Emergency contacts at a glance</h3>
+            <p>Call PNP Antipolo, Antipolo City Hospital, BFP Antipolo, or the MERALCO hotline straight from the home page.</p>
+          </article>
+          <article class="feature-card">
+            <span class="feature-icon"><i class="fa-solid fa-circle-check"></i></span>
+            <h3>BRG reference on every report</h3>
+            <p>Each submission returns a reference number like BRG-000042 and appears right away at the top of the Active feed and on the map.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="landing-section soft" id="how-it-works">
+      <div class="landing-wrap">
+        <div class="landing-section-head center">
+          <span class="eyebrow"><i class="fa-solid fa-route"></i> How it works</span>
+          <h2>From report to resolution in four steps</h2>
+          <p>Follow the resident journey through Barangay San Luis.</p>
+        </div>
+        <div class="steps-grid">
+          <article class="step-card">
+            <span class="step-number">1</span>
+            <h3>Open the resident home</h3>
+            <p>Browse the Active feed, switch to Process or Resolve, search reports, or flip to Officials for barangay announcements.</p>
+            <i class="fa-solid fa-arrow-right step-connector" aria-hidden="true"></i>
+          </article>
+          <article class="step-card">
+            <span class="step-number">2</span>
+            <h3>File a community issue</h3>
+            <p>Choose a category, write a title and description, tap the map to pin a location, and attach 1 to 5 photos or videos.</p>
+            <i class="fa-solid fa-arrow-right step-connector" aria-hidden="true"></i>
+          </article>
+          <article class="step-card">
+            <span class="step-number">3</span>
+            <h3>Get your reference number</h3>
+            <p>The success screen confirms your report was forwarded to barangay services and shows a unique BRG reference.</p>
+            <i class="fa-solid fa-arrow-right step-connector" aria-hidden="true"></i>
+          </article>
+          <article class="step-card">
+            <span class="step-number">4</span>
+            <h3>Track it on the feed and map</h3>
+            <p>Your report goes live as Active with a pin on the Live Report Map. Statuses move from Active to Process to Resolve.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="landing-section" id="updates">
+      <div class="landing-wrap">
+        <div class="landing-section-head">
+          <span class="eyebrow"><i class="fa-solid fa-bullhorn"></i> Sample community reports</span>
+          <h2>What your home feed looks like</h2>
+          <p>These examples come from the fictional demo feed. Photos are sample images loaded from the Lorem Picsum placeholder image API.</p>
+        </div>
+        <div class="update-grid">
+          <article class="update-card">
+            <div class="update-media media-streetlight">
+              <i class="fa-solid fa-lightbulb"></i>
+              <img class="update-img" src="https://picsum.photos/seed/emasid-brg-000041-1/640/360" alt="" onerror="this.remove()">
+              <span class="chip-sample">Sample photo</span>
+            </div>
+            <div class="update-body">
+              <div class="update-meta"><span>Streetlight</span><span>BRG-000041</span></div>
+              <h3>Broken streetlight along Mabini Street</h3>
+              <p>Assigned to the Barangay Electrical Team. Replacement bulb and bracket are scheduled for this week.</p>
+              <div class="update-foot">
+                <span class="badge badge-process"><i class="fa-solid fa-arrows-rotate"></i> Process</span>
+                <a href="home.html?status=process">View in feed</a>
+              </div>
+            </div>
+          </article>
+          <article class="update-card">
+            <div class="update-media media-road">
+              <i class="fa-solid fa-road"></i>
+              <img class="update-img" src="https://picsum.photos/seed/emasid-brg-000040-1/640/360" alt="" onerror="this.remove()">
+              <span class="chip-sample">Sample photo</span>
+            </div>
+            <div class="update-body">
+              <div class="update-meta"><span>Road / Pavement</span><span>BRG-000040</span></div>
+              <h3>Pothole near Barangay Hall gate</h3>
+              <p>Patched and leveled by the maintenance crew. The report was marked Resolve so neighbors can see the outcome.</p>
+              <div class="update-foot">
+                <span class="badge badge-resolved"><i class="fa-solid fa-circle-check"></i> Resolve</span>
+                <a href="home.html?status=resolved">View in feed</a>
+              </div>
+            </div>
+          </article>
+          <article class="update-card">
+            <div class="update-media media-drainage">
+              <i class="fa-solid fa-water"></i>
+              <img class="update-img" src="https://picsum.photos/seed/emasid-brg-000039-1/640/360" alt="" onerror="this.remove()">
+              <span class="chip-sample">Sample photo</span>
+            </div>
+            <div class="update-body">
+              <div class="update-meta"><span>Drainage / Flooding</span><span>BRG-000039</span></div>
+              <h3>Clogged drainage after heavy rain</h3>
+              <p>Water collects along Rizal Avenue after heavy rain. The report is Active and waiting for a response team.</p>
+              <div class="update-foot">
+                <span class="badge badge-active"><i class="fa-solid fa-circle-exclamation"></i> Active</span>
+                <a href="home.html?status=active">View in feed</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="landing-section soft" id="portals">
+      <div class="landing-wrap">
+        <div class="landing-section-head center">
+          <span class="eyebrow"><i class="fa-solid fa-door-open"></i> Resident portal</span>
+          <h2>Three pages, one resident workflow</h2>
+          <p>This prototype has a landing page, a resident home feed, and a report form. No account needed — open either page directly.</p>
+        </div>
+        <div class="portal-grid">
+          <article class="portal-card">
+            <span class="portal-icon"><i class="fa-solid fa-house"></i></span>
+            <h3>Resident Home</h3>
+            <p>The community feed for Barangay San Luis.</p>
+            <ul class="portal-list">
+              <li><i class="fa-solid fa-circle-check"></i> Residents and Officials feed with search and status filter</li>
+              <li><i class="fa-solid fa-circle-check"></i> Upvote, downvote, and view reports on the map</li>
+              <li><i class="fa-solid fa-circle-check"></i> Live Report Map and emergency contacts</li>
+            </ul>
+            <a class="btn btn-primary" href="home.html"><i class="fa-solid fa-house"></i> Open Resident Home</a>
+          </article>
+          <article class="portal-card gold">
+            <span class="portal-icon"><i class="fa-solid fa-pen-to-square"></i></span>
+            <h3>File a Community Report</h3>
+            <p>Send the right details to the barangay in one form.</p>
+            <ul class="portal-list">
+              <li><i class="fa-solid fa-circle-check"></i> Nine issue categories plus a custom option</li>
+              <li><i class="fa-solid fa-circle-check"></i> Tap the map to pin the exact location</li>
+              <li><i class="fa-solid fa-circle-check"></i> Attach 1 to 5 photos or videos and get a BRG reference</li>
+            </ul>
+            <a class="btn btn-primary" href="report.html"><i class="fa-solid fa-pen-to-square"></i> File a Community Report</a>
+          </article>
+          <article class="portal-card blue">
+            <span class="portal-icon"><i class="fa-solid fa-map-location-dot"></i></span>
+            <h3>Live Report Map &amp; Emergency Contacts</h3>
+            <p>Situate concerns and reach the right desk fast.</p>
+            <ul class="portal-list">
+              <li><i class="fa-solid fa-circle-check"></i> Status-colored pins for Active, Process, and Resolve reports</li>
+              <li><i class="fa-solid fa-circle-check"></i> PNP Antipolo, Antipolo City Hospital, and BFP Antipolo</li>
+              <li><i class="fa-solid fa-circle-check"></i> MERALCO Hotline 16211 — one tap to call</li>
+            </ul>
+            <a class="btn btn-primary" href="home.html#live-map"><i class="fa-solid fa-map-location-dot"></i> Open the Live Map</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="landing-section">
+      <div class="landing-wrap">
+        <div class="cta-banner">
+          <div>
+            <h2>Ready to explore the resident portal?</h2>
+            <p>Open the resident home or file a community report. No account needed — every page is one click away.</p>
+          </div>
+          <div class="cta-actions">
+            <a class="btn btn-primary btn-lg" href="home.html"><i class="fa-solid fa-house"></i> Open Resident Home</a>
+            <a class="btn btn-secondary btn-lg" href="report.html"><i class="fa-solid fa-pen-to-square"></i> File a Community Report</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="landing-footer">
+    <div class="landing-wrap">
+      <div class="landing-footer-grid">
+        <div class="landing-footer-brand">
+          <a class="brand" href="index.html" aria-label="eMASID home">
+            <img class="brand-mark" src="assets/img/logo.svg" alt="">
+            <span class="brand-text"><strong>eMASID</strong><small>San Luis</small></span>
+          </a>
+          <p>eMASID is a barangay reporting prototype set in the fictional community of Barangay San Luis, Antipolo City. Every person, report, and record shown here is fictional and used for a school project demo.</p>
+        </div>
+        <div>
+          <h4>Prototype</h4>
+          <div class="landing-footer-links">
+            <a href="#features">Features</a>
+            <a href="#how-it-works">How it works</a>
+            <a href="#updates">Sample reports</a>
+            <a href="#portals">Resident portal</a>
+          </div>
+        </div>
+        <div>
+          <h4>Resident pages</h4>
+          <div class="landing-footer-links">
+            <a href="home.html">Resident home</a>
+            <a href="report.html">File a report</a>
+            <a href="home.html#live-map">Live report map</a>
+          </div>
+        </div>
+        <div>
+          <h4>Demo notes</h4>
+          <div class="landing-footer-links">
+            <span>All data is fictional</span>
+            <span>No account needed</span>
+            <span>Sample photos from public APIs</span>
+            <span>Changes save in this browser</span>
+          </div>
+        </div>
+      </div>
+      <div class="landing-footer-bottom">
+        <span>© 2026 eMASID Prototype · Barangay San Luis, Antipolo City</span>
+        <span class="demo-note"><i class="fa-solid fa-circle-info"></i> Fictional data only — not connected to a real barangay.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
